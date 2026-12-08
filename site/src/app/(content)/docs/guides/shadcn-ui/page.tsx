@@ -30,6 +30,7 @@ export function ExportButton() {
     </Button>
   );
 }`} />
+      <p>You can also set <code>trigger=&quot;auto&quot;</code> on the icon and leave out <code>data-kubai-trigger</code>. The icon then plays from the closest button, link or menu item around it, including the elements that <code>asChild</code> and <code>render</code> produce and the <code>SidebarMenuButton</code> and <code>DropdownMenuItem</code> below. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
       <p>The button also sizes icons with <code>[&amp;_svg:not([class*=&apos;size-&apos;])]:size-4</code>, so icons show at 16px whatever their <code>size</code> prop. For another size, give the icon a <code>size-*</code> class, such as <code>className=&quot;size-5&quot;</code>.</p>
       <h2>Buttons that render a link</h2>
       <p>When a button renders a link, through <code>asChild</code> in Radix-based projects or the <code>render</code> prop in Base UI-based ones, props you pass to the button are passed on to the element it renders. Put <code>data-kubai-trigger</code> on the button as before:</p>
@@ -92,7 +93,7 @@ import { LogOut, User } from "kubai-icons-react";
       <Faq
         heading="Questions"
         items={[
-          { q: "Why does the icon in my shadcn/ui Button not animate on hover?", a: "The Button sets `pointer-events: none` on child SVGs, so the icon never sees the pointer. Add `data-kubai-trigger` to the Button and `trigger=\"parent\"` to the icon." },
+          { q: "Why does the icon in my shadcn/ui Button not animate on hover?", a: "The Button sets `pointer-events: none` on child SVGs, so the icon never sees the pointer. Add `data-kubai-trigger` to the Button and `trigger=\"parent\"` to the icon, or set `trigger=\"auto\"` on the icon alone." },
           { q: "Why is my icon 16px even though I set `size={24}`?", a: "The Button and menu item styles set `size-4` on any SVG without a `size-*` class, and CSS overrides the size attributes. Add a class such as `size-6` to the icon." },
           { q: "Does keyboard navigation play the motion?", a: "When a marked button receives keyboard focus, its icon plays as it does on hover. Focus left behind by a mouse click does not play it." },
           { q: "Do I need to remove lucide-react?", a: "No. Both libraries can be installed together. Use an import alias where names clash." },

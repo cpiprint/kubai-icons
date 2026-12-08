@@ -1,10 +1,10 @@
 // <kubai-icon name="folder"></kubai-icon>: a custom element that loads each icon module on
 // demand from the same place as this script, so a page can use any icon from a CDN with
 // one script tag. Attributes: name, size, color, variant, badge-color, trigger ('hover' | 'parent' |
-// 'none'), label, and icon-style="duotone" for the two-tone style or icon-style="line" for the line
+// 'auto' | 'none'), label, and icon-style="duotone" for the two-tone style or icon-style="line" for the line
 // style, which also takes stroke-width (any width above 0) and variant outline | line-duo | fill | solid-tint.
 import { toSvg } from './icon.js';
-import { animate, bindTrigger } from './runtime.js';
+import { animate, bindTrigger, triggerHost } from './runtime.js';
 
 const cache = new Map();
 const load = (name, style) => {
@@ -38,10 +38,9 @@ export class KubaiIconElement extends Base {
     if (!ic) { this.textContent = ''; return; }
     const variant = this.getAttribute('variant') || undefined, sw = this.getAttribute('stroke-width');
     this.innerHTML = toSvg(ic, { size, color: this.getAttribute('color') || undefined, variant, badgeColor: this.getAttribute('badge-color') || undefined, strokeWidth: sw ? Number(sw) : undefined, title: this.getAttribute('label') || undefined });
-    const trigger = this.getAttribute('trigger') || 'hover';
-    if (trigger === 'none') return;
+    const host = triggerHost(this, ic, this.getAttribute('trigger') || 'hover');
+    if (!host) return;
     const ctl = animate(this.firstElementChild, ic, { variant });
-    const host = trigger === 'parent' ? (this.closest('[data-kubai-trigger]') || this.parentElement || this) : this;
     const unbind = bindTrigger(host, ctl, ic);
     this.cleanup = () => { unbind(); ctl.destroy(); };
   }

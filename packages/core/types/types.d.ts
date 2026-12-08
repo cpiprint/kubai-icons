@@ -24,7 +24,8 @@ export interface KubaiIconData {
 export type KubaiVariant = 'color' | 'soft';
 /** The four variants of the line style. */
 export type KubaiLineVariant = 'outline' | 'line-duo' | 'fill' | 'solid-tint';
-export type KubaiTrigger = 'hover' | 'parent' | 'none';
+/** 'auto' plays from the closest interactive element; see triggerHost. */
+export type KubaiTrigger = 'hover' | 'parent' | 'auto' | 'none';
 
 export interface KubaiSvgOptions {
   /** Width and height in pixels. Default 24. */

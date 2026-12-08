@@ -32,7 +32,7 @@ export default function Page() {
       <p>在任一风格的导入路径后加上 <code>/icons/&lt;name&gt;</code>，即可使用单独图标的默认导出。线性图标还支持 <code>strokeWidth</code>。</p>
 
       <h2>动效与服务端渲染</h2>
-      <p>具名图标在服务端渲染 SVG，在浏览器中绑定悬停动效。用 <code>trigger="parent"</code> 从外层按钮触发动效，或通过 <code>hover</code> 控制。切换型图标支持 <code>active</code> 和 <code>onActiveChange</code>。</p>
+      <p>具名图标在服务端渲染 SVG，在浏览器中绑定悬停动效。用 <code>trigger="parent"</code> 或 <code>trigger="auto"</code> 从外层按钮触发动效，或通过 <code>hover</code> 控制。切换型图标支持 <code>active</code> 和 <code>onActiveChange</code>。</p>
       <p>如果图标名称要到运行时才能确定，在对应的导入路径后加上 <code>/dynamic</code>，使用 <code>DynamicIcon</code>。它在服务端显示占位内容，到浏览器中再加载图标。</p>
       <Code lang="tsx" code={`import { DynamicIcon } from "kubai-icons-solid/dynamic";
 

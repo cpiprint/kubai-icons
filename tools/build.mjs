@@ -426,7 +426,7 @@ import { Folder, CalendarCheck } from "kubai-icons-react";
 </button>
 \`\`\`
 
-Props: \`size\`, \`color\`, \`variant\` (\`"color"\` or \`"soft"\`), \`badgeColor\` (any color or \`"semantic"\`), \`trigger\` (\`"hover"\`, \`"parent"\` or \`"none"\`), \`hover\`, \`active\` / \`defaultActive\` / \`onActiveChange\`, \`title\`, plus any SVG prop. \`DynamicIcon\` from \`kubai-icons-react/dynamic\` loads an icon by name.
+Props: \`size\`, \`color\`, \`variant\` (\`"color"\` or \`"soft"\`), \`badgeColor\` (any color or \`"semantic"\`), \`trigger\` (\`"hover"\`, \`"parent"\`, \`"auto"\` or \`"none"\`), \`hover\`, \`active\` / \`defaultActive\` / \`onActiveChange\`, \`title\`, plus any SVG prop. \`DynamicIcon\` from \`kubai-icons-react/dynamic\` loads an icon by name.
 
 ## Vue
 

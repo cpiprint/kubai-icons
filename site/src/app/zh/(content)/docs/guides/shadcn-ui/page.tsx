@@ -30,6 +30,7 @@ export function ExportButton() {
     </Button>
   );
 }`} />
+      <p>也可以只给图标设置 <code>trigger=&quot;auto&quot;</code>，不加 <code>data-kubai-trigger</code>。图标会从外层最近的按钮、链接或菜单项触发，包括通过 <code>asChild</code> 或 <code>render</code> 渲染出的元素，以及下文的 <code>SidebarMenuButton</code> 和 <code>DropdownMenuItem</code>。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
       <p>按钮还会通过 <code>[&amp;_svg:not([class*=&apos;size-&apos;])]:size-4</code> 统一图标尺寸，所以无论 <code>size</code> prop 设为多少，图标都显示为 16px。需要其他尺寸时，给图标加一个 <code>size-*</code> 类，例如 <code>className=&quot;size-5&quot;</code>。</p>
       <h2>渲染为链接的按钮</h2>
       <p>按钮渲染为链接时（基于 Radix 的项目用 <code>asChild</code>，基于 Base UI 的项目用 <code>render</code> prop），传给按钮的 props 会转交给实际渲染的元素。像前面一样，把 <code>data-kubai-trigger</code> 加在按钮上即可：</p>
@@ -92,7 +93,7 @@ import { LogOut, User } from "kubai-icons-react";
       <Faq
         heading="常见问题"
         items={[
-          { q: "为什么 shadcn/ui Button 里的图标悬停时没有动效？", a: "Button 给内部 SVG 设置了 `pointer-events: none`，图标收不到指针事件。给 Button 加上 `data-kubai-trigger`，给图标设置 `trigger=\"parent\"` 即可。" },
+          { q: "为什么 shadcn/ui Button 里的图标悬停时没有动效？", a: "Button 给内部 SVG 设置了 `pointer-events: none`，图标收不到指针事件。给 Button 加上 `data-kubai-trigger`，给图标设置 `trigger=\"parent\"` 即可；也可以只给图标设置 `trigger=\"auto\"`。" },
           { q: "为什么设置了 `size={24}`，图标还是 16px？", a: "Button 和菜单项的样式会给没有 `size-*` 类的 SVG 设置 `size-4`，而 CSS 会覆盖尺寸属性。给图标加一个类，例如 `size-6`。" },
           { q: "用键盘操作时会播放动效吗？", a: "被标记的按钮获得键盘焦点时，图标会像悬停时一样播放。鼠标点击后留下的焦点不会触发。" },
           { q: "需要移除 lucide-react 吗？", a: "不需要。两个库可以同时安装，名称冲突时用导入别名区分。" },

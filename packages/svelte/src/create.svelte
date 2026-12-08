@@ -1,6 +1,6 @@
 <script>
   import { untrack } from 'svelte';
-  import { animate, badgeStyle, bindTrigger, lineIconMarkup, VARIANTS } from 'kubai-icons/runtime';
+  import { animate, badgeStyle, bindTrigger, lineIconMarkup, triggerHost, VARIANTS } from 'kubai-icons/runtime';
 
   let {
     icon, size = 24, color, variant, strokeWidth, badgeColor, title, trigger = 'hover',
@@ -27,12 +27,12 @@
     const ctl = animate(svg, icon, { variant, state: untrack(() => selected ? { active: true } : {}) });
     controller = ctl;
     if (untrack(() => hover)) ctl.hover(true, true);
-    const host = trigger === 'parent' ? svg.closest('[data-kubai-trigger]') ?? svg.parentElement ?? svg : svg;
-    const off = trigger === 'none' ? undefined : bindTrigger(host, ctl, icon, (next) => {
+    const host = triggerHost(svg, icon, trigger);
+    const off = host ? bindTrigger(host, ctl, icon, (next) => {
       // Like an input's value, an unbound active prop keeps the local toggle until the parent changes it.
       active = next;
       onActiveChange?.(next);
-    });
+    }) : undefined;
     return () => { off?.(); ctl.destroy(); };
   });
 

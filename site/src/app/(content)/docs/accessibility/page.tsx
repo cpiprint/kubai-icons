@@ -22,7 +22,8 @@ export default function Page() {
       <h2>Input & motion</h2>
       <ul className="my-5">
           <li>When <code>prefers-reduced-motion</code> is set, icons move directly to the end pose without animating.</li>
-          <li>With <code>trigger=&quot;parent&quot;</code>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.</li>
+          <li>With <code>trigger=&quot;parent&quot;</code> or <code>&quot;auto&quot;</code>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.</li>
+          <li>When the element that starts the motion is disabled, through <code>disabled</code> or <code>aria-disabled=&quot;true&quot;</code>, the icon doesn&apos;t play.</li>
           <li>On touch screens, a tap plays the motion forward and back. Toggle icons switch state instead.</li>
           <li>Toggle icons such as <code>Bookmark</code> show their state only through color and shape. Add visible text next to the icon, or set <code>aria-pressed</code> on the button, so that screen readers can announce the state.</li>
         </ul>

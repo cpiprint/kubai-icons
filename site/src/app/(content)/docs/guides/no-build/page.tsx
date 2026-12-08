@@ -81,7 +81,7 @@ declare module "solid-js" {
         color?: string;
         variant?: "color" | "soft";
         "badge-color"?: string;
-        trigger?: "hover" | "parent" | "none";
+        trigger?: "hover" | "parent" | "auto" | "none";
         label?: string;
         "attr:name"?: string;
       };

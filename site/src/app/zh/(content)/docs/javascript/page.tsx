@@ -20,7 +20,7 @@ document.querySelector("#toolbar").append(
   createIcon(MailPlus, { color: "#EC4899", trigger: "parent" })
 );`} />
       <p>
-        <code>trigger: &quot;parent&quot;</code> 只有在创建图标后同步添加到页面时才生效，如本例所示。如果要稍后添加图标，请参见<a href="#server-rendering">在服务端渲染</a>，并自行绑定。
+        <code>trigger: &quot;parent&quot;</code> 和 <code>trigger: &quot;auto&quot;</code> 只有在创建图标后同步添加到页面时才生效，如本例所示。如果要稍后添加图标，请参见<a href="#server-rendering">在服务端渲染</a>，并自行绑定。
       </p>
       <h2>替换占位元素</h2>
       <p>在需要显示图标的位置添加带有 <code>data-kubai</code> 的元素，然后调用 <code>replaceIcons</code>，将每个元素替换为对应的 SVG。所有用到的图标都要列在 <code>icons</code> 选项中。本例假定项目使用打包工具：</p>
@@ -55,6 +55,12 @@ const html = toSvg(Folder, { size: 24, title: "Files" });`} />
 
 const svg = document.querySelector("#files svg");
 bindTrigger(svg.parentElement, animate(svg, Folder), Folder);`} />
+      <p>如果要像 <code>trigger: &quot;auto&quot;</code> 那样查找这个元素，请使用 <code>triggerHost</code>。图标应保持静止时，它返回 <code>null</code>：</p>
+      <Code lang="js" code={`import { animate, bindTrigger, triggerHost, Folder } from "kubai-icons";
+
+const svg = document.querySelector("#files svg");
+const host = triggerHost(svg, Folder, "auto");
+if (host) bindTrigger(host, animate(svg, Folder), Folder);`} />
     </Prose>
   );
 }

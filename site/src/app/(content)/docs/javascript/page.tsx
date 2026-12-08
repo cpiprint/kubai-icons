@@ -20,7 +20,7 @@ document.querySelector("#toolbar").append(
   createIcon(MailPlus, { color: "#EC4899", trigger: "parent" })
 );`} />
       <p>
-        <code>trigger: &quot;parent&quot;</code> works only if you add the icon to the page synchronously after creating it, as in this example. To add an icon later, see <a href="#server-rendering">Render on the server</a> and bind it yourself.
+        <code>trigger: &quot;parent&quot;</code> and <code>trigger: &quot;auto&quot;</code> work only if you add the icon to the page synchronously after creating it, as in this example. To add an icon later, see <a href="#server-rendering">Render on the server</a> and bind it yourself.
       </p>
       <h2>Replace placeholders</h2>
       <p>Add an element with <code>data-kubai</code> wherever you want an icon, then call <code>replaceIcons</code> to replace each element with its SVG. List every icon you use in the <code>icons</code> option. This example assumes a bundler:</p>
@@ -51,6 +51,12 @@ const html = toSvg(Folder, { size: 24, title: "Files" });`} />
 
 const svg = document.querySelector("#files svg");
 bindTrigger(svg.parentElement, animate(svg, Folder), Folder);`} />
+      <p>To find that element the way <code>trigger: &quot;auto&quot;</code> does, use <code>triggerHost</code>. It returns <code>null</code> when the icon should stay still:</p>
+      <Code lang="js" code={`import { animate, bindTrigger, triggerHost, Folder } from "kubai-icons";
+
+const svg = document.querySelector("#files svg");
+const host = triggerHost(svg, Folder, "auto");
+if (host) bindTrigger(host, animate(svg, Folder), Folder);`} />
     </Prose>
   );
 }

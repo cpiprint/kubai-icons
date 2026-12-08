@@ -17,7 +17,7 @@ import { Folder, BellOff } from 'kubai-icons-vue';
 </template>
 ```
 
-Props: `size`, `color`, `variant`, `badgeColor`, `trigger`, `hover`, `active` (`v-model:active`), `defaultActive`, `title`. `DynamicIcon` from `kubai-icons-vue/dynamic` loads an icon by name.
+Props: `size`, `color`, `variant`, `badgeColor`, `trigger` (`'hover'`, `'parent'`, `'auto'` or `'none'`), `hover`, `active` (`v-model:active`), `defaultActive`, `title`. `DynamicIcon` from `kubai-icons-vue/dynamic` loads an icon by name.
 
 ## Styles
 

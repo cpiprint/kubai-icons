@@ -22,7 +22,8 @@ export default function Page() {
       <h2>输入与动效</h2>
       <ul className="my-5">
           <li>设置了 <code>prefers-reduced-motion</code> 时，图标不播放动画，直接进入结束状态。</li>
-          <li>使用 <code>trigger=&quot;parent&quot;</code> 时，键盘聚焦会像悬停一样播放动效；鼠标点击后留下的焦点则不会。</li>
+          <li>使用 <code>trigger=&quot;parent&quot;</code> 或 <code>&quot;auto&quot;</code> 时，键盘聚焦会像悬停一样播放动效；鼠标点击后留下的焦点则不会。</li>
+          <li>负责触发动效的元素被禁用时（<code>disabled</code> 或 <code>aria-disabled=&quot;true&quot;</code>），图标不播放动效。</li>
           <li>在触摸屏上，点按时动效先正向播放，再反向播放回原位。切换型图标则会切换状态。</li>
           <li><code>Bookmark</code> 等切换型图标只通过颜色和形状表示状态。请在图标旁添加可见文字，或在按钮上设置 <code>aria-pressed</code>，以便屏幕阅读器读出当前状态。</li>
         </ul>

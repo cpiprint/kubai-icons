@@ -144,6 +144,11 @@ import { Folder, CalendarCheck } from "kubai-icons-react";
 <button data-kubai-trigger>
   <Folder size={18} trigger="parent" /> Open
 </button>
+
+// Plays from the closest button, link, tab or menu item; stays still elsewhere
+<a href="/files">
+  <span><Folder size={18} trigger="auto" /></span> Files
+</a>
 ```
 
 No build step? One script tag loads any icon on demand:

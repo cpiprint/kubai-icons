@@ -32,7 +32,7 @@ export default function Page() {
       <p>Append <code>/icons/&lt;name&gt;</code> to any style path for a single default export. Line icons also support <code>strokeWidth</code>.</p>
 
       <h2>Motion and server rendering</h2>
-      <p>Named icons render SVG on the server and attach hover motion in the browser. Use <code>trigger="parent"</code> to play the motion from a surrounding button, or control it with <code>hover</code>. Toggle icons support <code>active</code> and <code>onActiveChange</code>.</p>
+      <p>Named icons render SVG on the server and attach hover motion in the browser. Use <code>trigger="parent"</code> or <code>trigger="auto"</code> to play the motion from a surrounding button, or control it with <code>hover</code>. Toggle icons support <code>active</code> and <code>onActiveChange</code>.</p>
       <p>Append <code>/dynamic</code> to an import path to use <code>DynamicIcon</code> when the name is known at runtime. It renders its fallback on the server and loads the icon in the browser.</p>
       <Code lang="tsx" code={`import { DynamicIcon } from "kubai-icons-solid/dynamic";
 

@@ -10,7 +10,7 @@ export interface KubaiIconProps {
   badgeColor?: string;
   /** Line icons only: the stroke width, any width above 0. Default 2. */
   strokeWidth?: number | string;
-  trigger?: 'hover' | 'parent' | 'none';
+  trigger?: 'hover' | 'parent' | 'auto' | 'none';
   hover?: boolean;
   active?: boolean;
   defaultActive?: boolean;

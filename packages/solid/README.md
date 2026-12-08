@@ -38,6 +38,6 @@ for `DynamicIcon`, which loads an icon by name in the browser. It renders its
 `fallback` or an empty SVG at the requested size while loading, including on the server.
 
 Props include `size`, `color`, `variant`, `badgeColor`, `trigger` (`hover`,
-`parent` or `none`), `hover`, `active`, `defaultActive`, `onActiveChange`, and
+`parent`, `auto` or `none`), `hover`, `active`, `defaultActive`, `onActiveChange`, and
 `title`, plus SVG attributes. Line icons take `strokeWidth` and the variants
 `outline`, `line-duo`, `fill`, or `solid-tint`.

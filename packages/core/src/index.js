@@ -4,17 +4,18 @@
 //   import { folder, mail } from 'kubai-icons';
 //   document.body.append(createIcon(folder, { size: 32 }));
 import { toSvg } from './icon.js';
-import { animate, bindTrigger } from './runtime.js';
+import { animate, bindTrigger, triggerHost } from './runtime.js';
 
 export { toSvg, VIEWBOX, uid, badgeStyle } from './icon.js';
-export { animate, bindTrigger, setVariant, VARIANTS } from './runtime.js';
+export { animate, bindTrigger, triggerHost, setVariant, VARIANTS } from './runtime.js';
 export { portableShadow } from './color.js';
 export { lineStill, LINE_VARIANTS, LINE_STROKE } from './line.js';
 
 /**
  * Creates an <svg> element for an icon, animated on hover unless `trigger` is 'none'.
  * trigger: 'hover' (the icon itself), 'parent' (the closest [data-kubai-trigger], else the
- * parent element; attach the icon in the same task it is created in) or 'none'.
+ * parent element), 'auto' (the closest interactive element; see triggerHost) or 'none'.
+ * With 'parent' and 'auto', attach the icon in the same task it is created in.
  */
 export function createIcon(ic, options = {}) {
   const { trigger = 'hover', active, ...rest } = options;
@@ -24,8 +25,8 @@ export function createIcon(ic, options = {}) {
   if (trigger === 'none') return svg;
   const ctl = animate(svg, ic, { state: active ? { active: true } : {}, variant: rest.variant });
   svg.kubai = ctl;
-  let off = trigger === 'parent' ? null : bindTrigger(svg, ctl, ic);
-  if (!off) queueMicrotask(() => { off = bindTrigger(svg.closest('[data-kubai-trigger]') || svg.parentElement || svg, ctl, ic); });
+  let off = trigger === 'parent' || trigger === 'auto' ? null : bindTrigger(svg, ctl, ic);
+  if (!off) queueMicrotask(() => { const host = triggerHost(svg, ic, trigger); if (host) off = bindTrigger(host, ctl, ic); });
   const destroy = ctl.destroy;
   ctl.destroy = () => { off?.(); destroy(); };
   return svg;

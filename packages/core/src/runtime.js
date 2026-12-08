@@ -93,20 +93,49 @@ export function animate(svg, icon, { state = {}, variant } = {}) {
   };
 }
 
+const CARRIERS = [
+  '[data-kubai-trigger]', 'button', 'a[href]', '[role="button"]', '[role="link"]', '[role="tab"]',
+  '[role="menuitem"]', '[role="menuitemradio"]', '[role="menuitemcheckbox"]', '[role="switch"]'
+].join(', ');
+// Glyphs that show a state rather than an object: a selection mark, a disclosure arrow, a spinner.
+const STATE_GLYPH = /^(check|circle|dot|chevrons?-[a-z-]+|loader(-[a-z-]+)?)$/;
+
+/**
+ * The element whose hover and focus play an icon's motion, or null for none.
+ * 'hover': the icon itself. 'parent': the closest [data-kubai-trigger], else the parent element.
+ * 'auto': the closest interactive element (button, link, tab, menu item, switch or
+ * [data-kubai-trigger]); null when there is none, inside [data-kubai-still], and for state
+ * glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). 'none': null.
+ */
+export function triggerHost(el, icon, trigger = 'hover') {
+  if (trigger === 'none') return null;
+  if (trigger === 'parent') return el.closest('[data-kubai-trigger]') || el.parentElement || el;
+  if (trigger !== 'auto') return el;
+  if (STATE_GLYPH.test(icon.name) || el.closest('[data-kubai-still]')) return null;
+  return el.closest(CARRIERS);
+}
+
+const disabled = (el) => { try { return el.matches(':disabled, [aria-disabled="true"]'); } catch { return false; } };
+
 /**
  * Wires hover, focus and touch on `target` (the icon itself, or a parent such as a button)
- * to a controller. Tap icons toggle `active` on click. Returns a cleanup function.
+ * to a controller. Tap icons toggle `active` on click. A disabled parent does not play the
+ * motion. Returns a cleanup function.
  */
 export function bindTrigger(target, ctl, icon, onToggle) {
   let count = 0;
-  const enter = (e) => { if (!e.pointerType || e.pointerType === 'mouse') { count++; ctl.hover(true); } };
+  const enter = (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (target !== ctl.svg && disabled(target)) return;
+    count++; ctl.hover(true);
+  };
   const leave = (e) => { if (!e.pointerType || e.pointerType === 'mouse') { count = Math.max(0, count - 1); if (!count) ctl.hover(false); } };
   // Keyboard focus plays the motion like hover; focus left behind by a mouse click does not.
   let focused = false;
   const focus = (e) => {
     let visible = true;
     try { visible = e.target.matches(':focus-visible'); } catch { /* older browsers */ }
-    if (!visible || focused) return;
+    if (!visible || focused || (target !== ctl.svg && disabled(target))) return;
     focused = true; count++; ctl.hover(true);
   };
   const blur = () => { if (!focused) return; focused = false; count = Math.max(0, count - 1); if (!count) ctl.hover(false); };

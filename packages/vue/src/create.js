@@ -1,7 +1,7 @@
 // Vue 3 binding. Markup renders on the server and the client identically; motion is
 // attached after mount.
 import { defineComponent, h, onMounted, onBeforeUnmount, watch, computed, ref } from 'vue';
-import { animate, bindTrigger, badgeStyle, lineIconMarkup, uid, VARIANTS } from 'kubai-icons/runtime';
+import { animate, bindTrigger, badgeStyle, lineIconMarkup, triggerHost, uid, VARIANTS } from 'kubai-icons/runtime';
 
 const VIEWBOX = '0 -3 31 31';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -36,8 +36,8 @@ function setup(getIcon) {
       const start = p.active !== undefined ? p.active : p.defaultActive;
       ctl = animate(svg, icon.value, { state: start ? { active: true } : {}, variant: p.variant });
       if (p.hover !== undefined) ctl.hover(p.hover, true);
-      if (p.trigger !== 'none') {
-        const host = p.trigger === 'parent' ? (svg.closest('[data-kubai-trigger]') || svg.parentElement || svg) : svg;
+      const host = triggerHost(svg, icon.value, p.trigger);
+      if (host) {
         unbind = bindTrigger(host, ctl, icon.value, (next) => {
           if (p.active === undefined) ctl.state({ active: next });
           emit('update:active', next);

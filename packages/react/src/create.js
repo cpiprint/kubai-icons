@@ -2,7 +2,7 @@
 // React binding. Markup renders on the server and on the client identically; motion is
 // attached after mount, so the first paint never waits for script.
 import { createElement, forwardRef, useEffect, useId, useMemo, useRef } from 'react';
-import { animate, bindTrigger, badgeStyle, lineIconMarkup, VARIANTS } from 'kubai-icons/runtime';
+import { animate, bindTrigger, badgeStyle, lineIconMarkup, triggerHost, VARIANTS } from 'kubai-icons/runtime';
 
 const VIEWBOX = '0 -3 31 31';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -35,8 +35,8 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
     ctlRef.current = ctl;
     if (hover !== undefined) ctl.hover(hover, true);
     let unbind;
-    if (trigger !== 'none') {
-      const host = trigger === 'parent' ? (svg.closest('[data-kubai-trigger]') || svg.parentElement || svg) : svg;
+    const host = triggerHost(svg, icon, trigger);
+    if (host) {
       unbind = bindTrigger(host, ctl, icon, (next) => {
         if (!controlled) ctl.state({ active: next });
         toggleRef.current?.(next);

@@ -1,5 +1,5 @@
 import { createEffect, createMemo, createUniqueId, on, onCleanup, splitProps } from 'solid-js';
-import { animate, bindTrigger, badgeStyle, lineIconMarkup, VARIANTS } from 'kubai-icons/runtime';
+import { animate, bindTrigger, badgeStyle, lineIconMarkup, triggerHost, VARIANTS } from 'kubai-icons/runtime';
 
 const VIEWBOX = '0 -3 31 31';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -54,15 +54,13 @@ export function KubaiIcon(props) {
       const active = props.active ?? props.defaultActive;
       const ctl = controller = animate(svg, icon, { state: active ? { active: true } : {}, variant });
       if (props.hover !== undefined) ctl.hover(props.hover, true);
-      const host = trigger === 'parent'
-        ? svg.closest('[data-kubai-trigger]') || svg.parentElement || svg
-        : svg;
-      const unbind = trigger === 'none'
-        ? undefined
-        : bindTrigger(host, ctl, icon, (next) => {
+      const host = triggerHost(svg, icon, trigger);
+      const unbind = host
+        ? bindTrigger(host, ctl, icon, (next) => {
           if (props.active === undefined) ctl.state({ active: next });
           props.onActiveChange?.(next);
-        });
+        })
+        : undefined;
       return () => {
         unbind?.();
         ctl.destroy();

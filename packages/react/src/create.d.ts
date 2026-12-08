@@ -12,8 +12,8 @@ export interface KubaiIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref' | 'c
   strokeWidth?: number;
   /** Ink of the badge, in every style: any CSS colour, or 'semantic' for its own colour (green add, red remove …). Default: black and white on layered icons, the icon's colour on two-tone and line icons. */
   badgeColor?: string | 'semantic';
-  /** What plays the hover motion: the icon itself, a parent ([data-kubai-trigger] or the parent element), or nothing. */
-  trigger?: 'hover' | 'parent' | 'none';
+  /** What plays the hover motion: the icon itself, a parent ([data-kubai-trigger] or the parent element), the closest interactive element ('auto'; state glyphs and icons inside [data-kubai-still] stay still), or nothing. */
+  trigger?: 'hover' | 'parent' | 'auto' | 'none';
   /** Controlled hover: true plays the motion, false plays it back. */
   hover?: boolean;
   /** Controlled toggle state for tap icons such as bookmark. */
