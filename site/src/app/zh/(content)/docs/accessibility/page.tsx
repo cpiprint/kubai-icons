@@ -21,6 +21,7 @@ export default function Page() {
       <p><code>&lt;kubai-icon&gt;</code> Web Component 从 <code>label</code> 属性获取无障碍名称。</p>
       <h2>输入与动效</h2>
       <ul className="my-5">
+          <li>动效只是提示，不承载信息：每个图标静止时也要能看懂，不需要看到动画才明白意思。</li>
           <li>设置了 <code>prefers-reduced-motion</code> 时，图标不播放动画，直接进入结束状态。</li>
           <li>使用 <code>trigger=&quot;parent&quot;</code> 或 <code>&quot;auto&quot;</code> 时，键盘聚焦会像悬停一样播放动效；鼠标点击后留下的焦点则不会。</li>
           <li>负责触发动效的元素被禁用时（<code>disabled</code> 或 <code>aria-disabled=&quot;true&quot;</code>），图标不播放动效。</li>
